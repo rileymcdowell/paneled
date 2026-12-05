@@ -1,9 +1,24 @@
 #include "wifi_control.h"
 #include "identification.h"
 #include <WiFi.h>
+#if defined(__has_include)
+#  if !__has_include("wifi_credentials.h")
+#    error "Missing include/wifi_credentials.h. Copy include/wifi_credentials.example.h to include/wifi_credentials.h and set your WiFi name and password."
+#  endif
+#endif
+#include "wifi_credentials.h"
 
-const char* WIFI_SSID = "YOUR_WIFI_SSID";
-const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
+// Compile-time string comparison, used to reject the placeholder credentials.
+constexpr bool strEqual(const char* a, const char* b) {
+  return *a == *b && (*a == '\0' || strEqual(a + 1, b + 1));
+}
+static_assert(!strEqual(WIFI_SSID_VALUE, "YOUR_WIFI_SSID"),
+              "WiFi name is still the placeholder. Set WIFI_SSID_VALUE in include/wifi_credentials.h.");
+static_assert(!strEqual(WIFI_PASSWORD_VALUE, "YOUR_WIFI_PASSWORD"),
+              "WiFi password is still the placeholder. Set WIFI_PASSWORD_VALUE in include/wifi_credentials.h.");
+
+const char* WIFI_SSID = WIFI_SSID_VALUE;
+const char* WIFI_PASSWORD = WIFI_PASSWORD_VALUE;
 
 WifiControl::WifiControl(Identification& identification) {
   identification_ = &identification;

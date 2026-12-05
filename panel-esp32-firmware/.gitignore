@@ -3,3 +3,6 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
+
+# Local WiFi credentials (see include/wifi_credentials.example.h)
+include/wifi_credentials.h
